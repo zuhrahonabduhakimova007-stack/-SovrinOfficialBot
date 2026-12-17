@@ -1,0 +1,106 @@
+ 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SovrinOfficialBot</title>
+<style>
+body {
+background:#10172b;
+color:white;
+font-family:Arial;
+margin:0;
+padding:20px;
+text-align:center;
+}
+h1 {color:#a78bfa;}
+.card {
+background:#202d49;
+padding:22px;
+margin:18px 0;
+border-radius:20px;
+}
+button {
+background:#7657ef;
+color:white;
+border:0;
+padding:15px;
+border-radius:12px;
+width:100%;
+font-size:17px;
+margin:8px 0;
+}
+</style>
+</head>
+<body>
+
+<h1>✨ SovrinOfficialBot</h1>
+<p>Bilim ol • O‘yna • Tanga yig!</p>
+
+<div class="card">
+<h2>🪙 Hamyonim</h2>
+<h1 id="coins">0</h1>
+<button onclick="bonus()">🎁 Kunlik 100 tanga</button>
+</div>
+
+<div class="card">
+<h2>🧠 Bilimdon test</h2>
+<p>O‘zbekiston poytaxti qaysi?</p>
+<button onclick="answer(1)">Toshkent</button>
+<button onclick="answer(0)">Samarqand</button>
+</div>
+
+<div class="card">
+<h2>🎮 O‘yinlar</h2>
+<button onclick="game()">Sonni top!</button>
+</div>
+
+<div class="card">
+<h2>🏆 Reyting</h2>
+<p>Tez orada ochiladi!</p>
+</div>
+
+<script>
+let coins=Number(localStorage.coins||0);
+document.getElementById("coins").innerText=coins;
+
+function bonus(){
+let day=new Date().toDateString();
+if(localStorage.bonus===day){
+alert("Bugungi bonusni oldingiz!");
+return;
+}
+coins+=100;
+localStorage.coins=coins;
+localStorage.bonus=day;
+document.getElementById("coins").innerText=coins;
+alert("100 tanga qo‘shildi!");
+}
+
+function answer(correct){
+if(correct){
+coins+=10;
+localStorage.coins=coins;
+document.getElementById("coins").innerText=coins;
+alert("To‘g‘ri! 10 tanga oldingiz!");
+}else{
+alert("Noto‘g‘ri. Yana urinib ko‘ring!");
+}
+}
+
+function game(){
+let n=Math.floor(Math.random()*5)+1;
+let a=prompt("1 dan 5 gacha sonni toping!");
+if(Number(a)===n){
+coins+=5;
+localStorage.coins=coins;
+document.getElementById("coins").innerText=coins;
+alert("Barakalla! 5 tanga!");
+}else{
+alert("Bu safar topolmadingiz. Javob: "+n);
+}
+}
+</script>
+</body>
+</html>
